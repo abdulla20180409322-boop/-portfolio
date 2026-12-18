@@ -1,0 +1,5 @@
+const V="abdulla-v9",SHELL=["./", "index.html", "about.html", "skills.html", "education.html", "projects.html", "journey.html", "roadmap.html", "interests.html", "contact.html", "404.html", "style.css", "extras.css", "script.js", "extras.js", "projects-data.js","site-data.js","extras2.css","extras2.js","manifest.webmanifest","assets/icon-512.png", "assets/favicon.svg", "assets/icon-192.png"];
+self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;
+e.respondWith(caches.match(r).then(hit=>{const net=fetch(r).then(res=>{if(res.ok&&(res.type==="basic"||/fonts\.(googleapis|gstatic)/.test(r.url)))caches.open(V).then(c=>c.put(r,res.clone()));return res}).catch(()=>hit||caches.match("404.html"));return hit||net}))});
